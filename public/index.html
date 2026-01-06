@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>AWS Cloud Products Catalog</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<div class="container">
+			<header>
+				<h1>☁️ AWS Cloud Products Catalog</h1>
+				<p class="subtitle">
+					Dynamic website with RDS database and AWS Parameter Store integration
+				</p>
+			</header>
+
+			<div class="info-section">
+				<button id="configBtn" class="btn btn-secondary">
+					📋 View Configuration
+				</button>
+				<div id="configInfo" class="info-box" style="display: none"></div>
+			</div>
+
+			<div class="content">
+				<aside class="sidebar">
+					<h2>Add New Product</h2>
+					<form id="productForm">
+						<div class="form-group">
+							<label for="productName">Product Name</label>
+							<input
+								type="text"
+								id="productName"
+								required
+								placeholder="e.g., EC2 Instance"
+							/>
+						</div>
+
+						<div class="form-group">
+							<label for="productDesc">Description</label>
+							<textarea
+								id="productDesc"
+								required
+								placeholder="Product description"
+								rows="3"
+							></textarea>
+						</div>
+
+						<div class="form-group">
+							<label for="productPrice">Price ($)</label>
+							<input
+								type="number"
+								id="productPrice"
+								required
+								step="0.01"
+								placeholder="0.00"
+							/>
+						</div>
+
+						<div class="form-group">
+							<label for="productCategory">Category</label>
+							<select id="productCategory" required>
+								<option value="">Select Category</option>
+								<option value="Compute">Compute</option>
+								<option value="Database">Database</option>
+								<option value="Network">Network</option>
+								<option value="Storage">Storage</option>
+								<option value="Management">Management</option>
+								<option value="Security">Security</option>
+								<option value="Analytics">Analytics</option>
+							</select>
+						</div>
+
+						<button type="submit" class="btn btn-primary btn-block">
+							➕ Add Product
+						</button>
+					</form>
+
+					<div class="stats">
+						<h3>Statistics</h3>
+						<div class="stat-item">
+							<span>Total Products:</span>
+							<span id="totalProducts" class="stat-value">0</span>
+						</div>
+						<div class="stat-item">
+							<span>Last Updated:</span>
+							<span id="lastUpdated" class="stat-value">-</span>
+						</div>
+					</div>
+				</aside>
+
+				<main class="products-section">
+					<div class="products-header">
+						<h2>Products</h2>
+						<div class="search-box">
+							<input
+								type="text"
+								id="searchInput"
+								placeholder="Search products..."
+							/>
+						</div>
+					</div>
+
+					<div id="loadingSpinner" class="spinner"></div>
+					<div id="productsGrid" class="products-grid"></div>
+					<div id="emptyMessage" class="empty-message" style="display: none">
+						No products found
+					</div>
+				</main>
+			</div>
+
+			<!-- Edit Modal -->
+			<div id="editModal" class="modal">
+				<div class="modal-content">
+					<span class="close">&times;</span>
+					<h2>Edit Product</h2>
+					<form id="editForm">
+						<input type="hidden" id="editProductId" />
+						<div class="form-group">
+							<label for="editProductName">Product Name</label>
+							<input type="text" id="editProductName" required />
+						</div>
+						<div class="form-group">
+							<label for="editProductDesc">Description</label>
+							<textarea id="editProductDesc" required rows="3"></textarea>
+						</div>
+						<div class="form-group">
+							<label for="editProductPrice">Price ($)</label>
+							<input type="number" id="editProductPrice" required step="0.01" />
+						</div>
+						<div class="form-group">
+							<label for="editProductCategory">Category</label>
+							<select id="editProductCategory" required>
+								<option value="Compute">Compute</option>
+								<option value="Database">Database</option>
+								<option value="Network">Network</option>
+								<option value="Storage">Storage</option>
+								<option value="Management">Management</option>
+								<option value="Security">Security</option>
+								<option value="Analytics">Analytics</option>
+							</select>
+						</div>
+						<div class="modal-buttons">
+							<button type="submit" class="btn btn-primary">💾 Save</button>
+							<button type="button" class="btn btn-secondary close-btn">
+								Cancel
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<footer>
+				<p>AWS Dynamic Website | Task E - Cloud Operations</p>
+				<p>
+					<small
+						>Integrated with RDS Database and AWS Systems Manager Parameter
+						Store</small
+					>
+				</p>
+			</footer>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>
